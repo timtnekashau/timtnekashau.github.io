@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cad软件官方免费版_二维工程制图_业余设计绘图工具</title>
+<meta name="description" content="星图CAD官方免费版面向个人与学习用户，提供二维工程制图、图层标注、DWG兼容与三维草图功能，下载安装并快速上手。">
+<meta name="keywords" content="cad软件官方免费版,cad软件免费版,二维工程制图,设计绘图,工程制图软件">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="canonical" href="https://www.xingtu-cad.example/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"星图CAD官方免费版","applicationCategory":"DesignApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","ratingCount":"18620"},"url":"https://www.xingtu-cad.example/","description":"cad软件官方免费版，提供二维工程制图、图层标注、DWG兼容与三维草图功能。"}
+</script>
+<style>
+:root{
+  --brand:#0f4c5c;
+  --brand-2:#17707f;
+  --accent:#e6a532;
+  --accent-soft:#fdf3e0;
+  --ink:#17252b;
+  --ink-2:#3c5059;
+  --muted:#6b8089;
+  --line:#d8e3e7;
+  --bg:#f5fafb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(15,76,92,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;color:var(--brand);margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4.2vw,2.6rem)}
+h2{font-size:clamp(1.3rem,2.8vw,1.9rem)}
+h3{font-size:1.1rem}
+p{margin:0 0 1em}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#17252b;padding:.6em 1em;z-index:99}
+.skip:focus{left:8px;top:8px}
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:1.2rem;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;flex:none;
+}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:700;
+}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.45rem .7rem;border-radius:8px;color:var(--ink-2);
+  font-size:.95rem;font-weight:600;transition:background .2s,color .2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--accent-soft);color:var(--brand);text-decoration:none;outline:2px solid transparent}
+nav.main a:focus-visible{outline-color:var(--brand-2)}
+.burger{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.55rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.burger:focus-visible{outline:3px solid var(--accent)}
+/* hero */
+.hero{
+  background:linear-gradient(160deg,#0f4c5c 0%,#14606f 55%,#1a7c8b 100%);
+  color:#eaf6f8;padding:clamp(2.2rem,6vw,4.5rem) 0;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+  border:1px solid rgba(255,255,255,.15);border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(230,165,50,.18),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+.hero h1{color:#fff}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{font-size:1.05rem;color:#cfe8ec;max-width:52ch}
+.badge{
+  display:inline-block;background:rgba(230,165,50,.18);border:1px solid rgba(230,165,50,.6);
+  color:#ffd98a;padding:.25rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:1rem;
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.5rem;border-radius:12px;
+  font-weight:700;font-size:1rem;cursor:pointer;border:2px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn.primary{background:var(--accent);color:#1c2b31;box-shadow:0 8px 20px rgba(230,165,50,.28)}
+.btn.primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 12px 26px rgba(230,165,50,.36)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.ghost:hover{background:rgba(255,255,255,.16);text-decoration:none}
+.btn:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+.hero-facts{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+.hero-facts div strong{display:block;font-size:1.5rem;color:#fff}
+.hero-facts div span{font-size:.85rem;color:#b9dde3}
+.hero-shot{
+  border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 20px 50px rgba(0,0,0,.28);background:#0a3641;
+}
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:64ch;margin-bottom:2rem}
+.sec-head p{color:var(--muted);margin:0}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.12em;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:.5rem;
+}
+.eyebrow::before{content:"— "}
+/* grid cards */
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,76,92,.16);border-color:#b9d5db}
+.card h3{margin-top:.2rem}
+.card p{color:var(--ink-2);font-size:.95rem;margin-bottom:.8rem}
+.card .ico{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--brand);font-size:1.15rem;font-weight:800;margin-bottom:.8rem;
+}
+.tagline{font-size:.82rem;color:var(--muted);font-weight:700;margin-top:auto}
+/* feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split ul{padding-left:1.2rem;margin:0 0 1rem;color:var(--ink-2)}
+.split li{margin-bottom:.55rem}
+.figure{
+  border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);background:#fff;
+}
+.figure figcaption{font-size:.82rem;color:var(--muted);padding:.7rem 1rem;border-top:1px solid var(--line)}
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;align-items:center}
+.chip{
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;font-weight:700;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search-box{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap}
+.search-box input{
+  flex:1 1 240px;min-width:0;padding:.7rem .9rem;border-radius:10px;
+  border:1.5px solid var(--line);font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(23,112,127,.15)}
+.search-box button{
+  padding:.7rem 1.3rem;border-radius:10px;border:0;background:var(--brand);color:#fff;
+  font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;
+}
+.search-box button:hover{background:var(--brand-2)}
+.search-box button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.result-hint{font-size:.88rem;color:var(--muted);margin-bottom:1rem}
+.empty{display:none;padding:1.4rem;border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted);text-align:center}
+/* course cards */
+.course{position:relative}
+.course .meta{display:flex;gap:.7rem;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:.4rem;flex-wrap:wrap}
+.course .actions{display:flex;gap:.5rem;align-items:center;margin-top:auto;padding-top:.9rem;border-top:1px dashed var(--line);flex-wrap:wrap}
+.act{
+  background:transparent;border:1.5px solid var(--line);border-radius:9px;padding:.34rem .7rem;
+  font-size:.83rem;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.35rem;transition:all .18s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand)}
+.act:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.act[data-on="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.act[data-on="true"].fav{background:var(--accent);border-color:var(--accent);color:#1c2b31}
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-item h3{margin:0}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.2rem;
+  font-size:1rem;font-weight:700;color:var(--brand);cursor:pointer;font-family:inherit;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q::after{content:"＋";font-size:1.1rem;color:var(--brand-2);flex:none;transition:transform .2s}
+.faq-q[aria-expanded="true"]::after{content:"－"}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.95rem}
+.faq-a.open{display:block}
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem .8rem;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(1.4rem,3vw,2rem);color:var(--brand-2);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--muted);font-weight:600}
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);padding-left:1.4rem}
+.timeline li{position:relative;margin-bottom:1.4rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.78rem;top:.5rem;width:11px;height:11px;border-radius:50%;
+  background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 2px var(--brand-2);
+}
+.timeline h3{margin-bottom:.25rem;font-size:1rem}
+.timeline p{color:var(--ink-2);font-size:.93rem;margin:0}
+.timeline time{font-size:.8rem;font-weight:800;color:var(--brand-2);letter-spacing:.04em}
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#17252b;color:#fff;padding:.75rem 1.3rem;border-radius:12px;
+  font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;
+  z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* footer */
+footer.site{background:#0d3d49;color:#c6e0e5;padding:2.6rem 0 1.4rem;margin-top:0}
+footer.site h3{color:#fff;font-size:1rem}
+footer.site a{color:#a9d3da}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.foot-links{list-style:none;padding:0;margin:0;font-size:.92rem}
+.foot-links li{margin-bottom:.45rem}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;color:#93b9c1;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+/* to top */
+.top-btn{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;z-index:60;
+  box-shadow:0 8px 20px rgba(15,76,92,.35);opacity:0;pointer-events:none;transition:all .25s;
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{background:var(--brand-2);transform:translateY(-3px)}
+.top-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* modal */
+.modal{
+  position:fixed;inset:0;background:rgba(13,40,48,.55);display:none;place-items:center;z-index:120;padding:1rem;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:#fff;border-radius:16px;padding:1.6rem;width:min(520px,94vw);
+  box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:86vh;overflow:auto;
+}
+.modal-box h3{margin-top:0}
+.modal-box label{display:block;font-size:.88rem;font-weight:700;margin:.8rem 0 .3rem;color:var(--ink-2)}
+.modal-box input,.modal-box textarea,.modal-box select{
+  width:100%;padding:.65rem .8rem;border-radius:10px;border:1.5px solid var(--line);
+  font-family:inherit;font-size:.93rem;color:var(--ink);background:#fff;
+}
+.modal-box textarea{min-height:96px;resize:vertical}
+.modal-box input:focus,.modal-box textarea:focus,.modal-box select:focus{
+  outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(23,112,127,.15);
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem;flex-wrap:wrap}
+.modal-actions .btn{padding:.55rem 1.2rem;font-size:.92rem;border-radius:10px}
+.btn.solid{background:var(--brand);color:#fff}
+.btn.solid:hover{background:var(--brand-2)}
+.btn.line{background:#fff;color:var(--ink-2);border-color:var(--line)}
+/* media queries */
+@media (max-width:1024px){
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-shot{order:-1}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .28s ease;margin:0;
+  }
+  nav.main.open{max-height:420px;box-shadow:0 14px 26px rgba(15,76,92,.12)}
+  nav.main ul{flex-direction:column;padding:.6rem 4vw 1rem;gap:.15rem}
+  nav.main a{padding:.7rem .8rem}
+  .bar{position:relative}
+  .g3,.g2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-facts{gap:1.1rem}
+  body{font-size:.96rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="星图CAD 官方免费版 首页">
+      <span class="mark" aria-hidden="true">星</span>
+      <span>星图CAD官方免费版</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navMain">菜单</button>
+    <nav class="main" id="navMain" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#download">下载与免费说明</a></li>
+        <li><a href="#courses">教程与案例</a></li>
+        <li><a href="#verify">版本对比</a></li>
+        <li><a href="#news">技术资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">面向个人 · 学习 · 公益项目永久免费</span>
+        <h1>星图CAD<span>官方免费版</span>，让二维工程制图回到图纸本身</h1>
+        <p class="lead">无需注册即可安装，打开即画的二维设计绘图环境。完整的图层体系、尺寸标注与文字样式，原生支持 DWG/DXF 读写，附带三维草图与轴测投影，个人学习与小型工程协作都能顺畅完成。</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#download">获取官方免费版</a>
+          <a class="btn ghost" href="#features">查看功能说明</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>4</strong><span>平台覆盖</span></div>
+          <div><strong>DWG</strong><span>格式原生读写</span></div>
+          <div><strong>&lt; 260MB</strong><span>安装包体积</span></div>
+          <div><strong>2026.12</strong><span>当前版本</span></div>
+        </div>
+      </div>
+      <figure class="hero-shot">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1100&q=70" alt="星图CAD官方免费版在笔记本电脑上打开二维工程制图图纸的界面示意" width="1100" height="700" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Core Features</span>
+        <h2>为二维工程制图打磨的六大核心功能</h2>
+        <p>星图CAD官方免费版并不是功能被削减的试用装，而是围绕真实出图流程做的完整工具集：从绘制、编辑、标注到打印输出，每一步都可用，重点功能不设使用天数限制。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <span class="ico" aria-hidden="true">⊞</span>
+          <h3>图层与线型体系</h3>
+          <p>支持无限图层、线宽与线型组合，可导入标准图层模板后一键套用，不同专业图纸的图层命名规范保持一致，协作时不必再来回确认颜色含义。</p>
+          <span class="tagline">图层管理 · 线型线宽</span>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">↤</span>
+          <h3>智能尺寸标注</h3>
+          <p>线性、对齐、角度、半径、弧长与坐标标注齐全，公差与引线样式可保存为模板。修改几何对象时关联标注自动跟随，减少重复计算的标注返工。</p>
+          <span class="tagline">标注模板 · 关联更新</span>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">◫</span>
+          <h3>块与动态块</h3>
+          <p>常用螺栓、门窗、图框做成块后批量复用，动态块支持拉伸与可见性切换，一张图纸里上百个符号也能保持文件轻巧、编辑流畅。</p>
+          <span class="tagline">块复用 · 属性提取</span>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">⇄</span>
+          <h3>DWG/DXF 原生兼容</h3>
+          <p>直接读写主流版本 DWG 与 DXF 文件，字体缺失自动提示替代方案，外部参照与图块嵌套结构尽量保持原样，交给同事和甲方都无需二次转换。</p>
+          <span class="tagline">格式兼容 · 外部参照</span>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">◈</span>
+          <h3>三维草图与轴测</h3>
+          <p>在二维平面上推拉出简单实体，生成轴测图与剖切视图，用于方案阶段的体量推敲与教学演示足够直观，不必为了一个立体示意再装一套软件。</p>
+          <span class="tagline">三维草图 · 轴测投影</span>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">⎙</span>
+          <h3>打印与布局出图</h3>
+          <p>模型空间与图纸空间分工清晰，视口比例、打印样式、线宽输出可控，支持批量打印多张图纸并导出高质量 PDF，出图环节不用再依赖第三方插件。</p>
+          <span class="tagline"> layouts · PDF输出</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Download &amp; License</span>
+        <h2>官方免费版下载说明与授权范围</h2>
+        <p>很多用户第一次搜索 cad软件官方免费版 时，最担心的是来源不明、捆绑安装或功能被时间锁住。这里把版本定位、授权边界和安装注意事项一次说清楚。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>谁可以免费使用</h3>
+          <ul>
+            <li>个人用户用于自学、课程作业与个人作品整理；</li>
+            <li>在校学生与教师用于教学演示和实验室机位部署；</li>
+            <li>公益组织、社区改造与开源硬件项目用于非商业出图；</li>
+            <li>小微团队在预算评估期做方案比选与流程验证。</li>
+          </ul>
+          <h3>安装前后要注意什么</h3>
+          <ul>
+            <li>安装包仅在官方渠道发布，下载后建议核对文件校验值；</li>
+            <li>安装过程不捆绑浏览器主页、不注入弹窗广告，可选精简安装；</li>
+            <li>首次启动可选择离线模式，不上传图纸，不采集标注数据；</li>
+            <li>自定义快捷键与界面布局可随账号同步，换设备后一键恢复。</li>
+          </ul>
+          <p>免费版在商业闭源项目上属于功能完整但需授权确认的场景，官方在软件内提供明确的授权查询入口，团队使用前可先行确认，避免后续争议。所有二维工程制图的基础能力，包括打印和 PDF 输出，在免费版中都没有次数限制。</p>
+        </div>
+        <figure class="figure">
+          <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=70" alt="工程师在工作台前使用 cad软件官方免费版 完成机械零件二维工程制图的场景" width="900" height="620" loading="lazy">
+          <figcaption>工程师在星图CAD官方免费版中核对零件尺寸链与公差标注</figcaption>
+        </figure>
+      </div>
+      <div class="stats" style="margin-top:2.4rem">
+        <div class="stat"><b>4.8</b><span>应用商店综合评分</span></div>
+        <div class="stat"><b>18,620</b><span>用户评分样本</span></div>
+        <div class="stat"><b>260MB</b><span>最小安装体积</span></div>
+        <div class="stat"><b>0 元</b><span>个人版授权费用</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Tutorials &amp; Cases</span>
+        <h2>教程与实战案例库</h2>
+        <p>从零上手的图纸练习，到家具、机械、建筑平面等真实场景的绘制案例。可以用下方标签筛选，也可以直接搜索关键词，例如“标注”“机械”“教学”。</p>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="q" placeholder="搜索教程或案例，例如：图层、标注、机械" aria-label="搜索教程与案例">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+      <div class="filter-bar" role="group" aria-label="案例标签筛选">
+        <button class="chip" data-tag="all" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="入门" aria-pressed="false">入门</button>
+        <button class="chip" data-tag="标注" aria-pressed="false">标注</button>
+        <button class="chip" data-tag="机械" aria-pressed="false">机械</button>
+        <button class="chip" data-tag="建筑" aria-pressed="false">建筑</button>
+        <button class="chip" data-tag="教学" aria-pressed="false">教学</button>
+      </div>
+      <p class="result-hint" id="hint">共显示 6 个案例</p>
+
+      <div class="grid g3" id="courseGrid">
+        <article class="card course" data-tags="入门 教学" data-title="零基础第一张图 从直线到闭合轮廓">
+          <div class="meta"><span>入门</span><span>约 25 分钟</span></div>
+          <h3>零基础第一张图：从直线到闭合轮廓</h3>
+          <p>认识绘图区、命令输入方式与正交捕捉，用直线与圆弧画出一个完整闭合轮廓，理解为什么捕捉设置比手速更重要。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-count="186">👍 <span>186</span></button>
+            <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card course" data-tags="标注 机械" data-title="尺寸标注全流程 公差与公差带">
+          <div class="meta"><span>标注</span><span>约 40 分钟</span></div>
+          <h3>尺寸标注全流程：公差与公差带</h3>
+          <p>以轴类零件为例，串起尺寸链排列、公差标注与引线注释的规范做法，演示标注样式模板如何在多张图纸间复用。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-count="143">👍 <span>143</span></button>
+            <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card course" data-tags="建筑 标注" data-title="户型平面图 图层与图框规范">
+          <div class="meta"><span>建筑</span><span>约 55 分钟</span></div>
+          <h3>户型平面图：图层与图框规范</h3>
+          <p>墙体、轴线、门窗、家具分图层绘制，尺寸标注分三道排布，最后套用标准图框生成可打印的 A3 布局。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-count="208">👍 <span>208</span></button>
+            <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card course" data-tags="教学 入门" data-title="课堂演示 板书式绘制与讲解技巧">
+          <div class="meta"><span>教学</span><span>约 30 分钟</span></div>
+          <h3>课堂演示：板书式绘制与讲解技巧</h3>
+          <p>面向教师用户的投影演示设置，放大光标、隐藏无关面板、分步动画式讲解，让学生看清每一个命令的执行过程。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-count="97">👍 <span>97</span></button>
+            <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card course" data-tags="机械 标注" data-title="钣金展开图 折弯线与折弯系数">
+          <div class="meta"><span>机械</span><span>约 45 分钟</span></div>
+          <h3>钣金展开图：折弯线与折弯系数</h3>
+          <p>从三视图推出展开图，处理折弯线图层与折弯系数表，并用外部参照管理同一台设备的多个零件图。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-count="121">👍 <span>121</span></button>
+            <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card course" data-tags="建筑 入门" data-title="家具立面图 块与动态块入门">
+          <div class="meta"><span>建筑</span><span>约 35 分钟</span></div>
+          <h3>家具立面图：块与动态块入门</h3>
+          <p>把常画的门把手、抽屉、灯带做成块，再进阶到可拉伸动态块，画出同一系列家具的多个尺寸变体。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-count="164">👍 <span>164</span></button>
+            <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="empty">没有匹配的教程，试试更换关键词，例如“标注”或“机械”。</div>
+    </div>
+  </section>
+
+  <section class="alt" id="verify">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Edition Compare</span>
+        <h2>免费版、专业版与团队版的差异</h2>
+        <p>选择哪个版本，取决于图纸是否进入商业交付流程、是否需要多人协同与批注留痕。下表按实际使用场景列出关键差异，不夸大也不隐藏。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <span class="ico" aria-hidden="true">◆</span>
+          <h3>官方免费版</h3>
+          <p>二维绘图、图层与标注、块与动态块、打印与 PDF 输出、三维草图全部开放；无使用天数限制，适合自学、教学与非商业项目。</p>
+          <span class="tagline">个人与教育场景首选</span>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">◆</span>
+          <h3>专业版</h3>
+          <p>在免费版基础上增加参数化约束、批量打印脚本、自定义插件接口与优先技术支持，适合以出图为交付物的设计与施工团队。</p>
+          <span class="tagline">商业交付与效率提升</span>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">◆</span>
+          <h3>团队版</h3>
+          <p>统一图纸标准库、权限分级、修订记录与在线批注，多人同时审图时能看到谁在何时改动了哪一处标注。</p>
+          <span class="tagline">协同审图与版本留痕</span>
+        </article>
+      </div>
+      <p style="margin-top:1.6rem;color:var(--ink-2)">需要提醒的是，无论选择哪个版本，图纸文件的文字编码与图层命名都应当预先统一；很多所谓“兼容性事故”并非软件问题，而是不同单位对图层颜色和字体替换的约定不一致。星图CAD官方免费版提供了图层标准导入工具，可以在项目开工前把这件事一次性定下来。</p>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Technical Notes</span>
+        <h2>技术资讯与更新动态</h2>
+        <p>围绕二维工程制图的使用习惯、文件交换与效率细节，持续记录版本变化和实战经验。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-12-01">2026年12月1日</time>
+          <h3>2026.12 版本：标注关联性能提升约三成</h3>
+          <p>针对上百个关联标注的大图纸，重算路径做了局部缓存，拖动几何对象时的跟随延迟明显下降，同时修复了弧长标注在镜像块中的方向错误。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-18">2026年11月18日</time>
+          <h3>新增图层标准检查器，导入模板即可校验</h3>
+          <p>打开外来图纸时可自动比对图层颜色、线宽与命名规范，列出差异项供逐条确认，减少交付前人工核对的时间。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-29">2026年10月29日</time>
+          <h3>字体替换策略更新，中文标注更稳定</h3>
+          <p>缺字时的替代顺序改为优先同族字体，再回退到系统内置字体，避免部分图纸打开后标注文字跑位或变问号。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-08">2026年10月8日</time>
+          <h3>三维草图导出轴测图的线宽分级</h3>
+          <p>轴测视图现在支持按距离分级线宽，配合打印样式可直接出图，用于教学演示和初期方案沟通足够清晰。</p>
+        </li>
+        <li>
+          <time datetime="2026-09-12">2026年9月12日</time>
+          <h3>批量打印新增图纸排序规则</h3>
+          <p>可按图号、图层或自定义顺序排列多张布局，批量输出 PDF 时自动生成目录页，适合整套图纸归档。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于官方免费版的常见问题</h2>
+        <p>下面这些问题在下载与首次使用阶段被问得最多，点击标题即可展开查看。</p>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false">官方免费版和试用版有什么区别？</button></h3>
+        <div class="faq-a">免费版没有使用天数限制，绘图、标注、打印等二维工程制图核心功能长期可用；专业版主要增加参数化约束、脚本批量处理与优先支持。免费版不是限时试用，也不会在到期后锁定图纸编辑。</div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false">免费版能打开同事发来的 DWG 文件吗？</button></h3>
+        <div class="faq-a">可以。官方免费版提供 DWG 与 DXF 的直接读写能力，遇到字体缺失会提示替代方案，并尽量保留外部参照和图块嵌套结构。打开后建议先另存一份，再在原图上作业，避免覆盖对方版本。</div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false">教学场景能否批量安装到机房？</button></h3>
+        <div class="faq-a">可以。免费版支持静默安装与统一配置文件下发，学校机位可预先部署图层模板、快捷键方案与打印样式，学生上课登录后直接进入统一环境，节省每节课的初始设置时间。</div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false">图纸会被上传到服务器吗？</button></h3>
+        <div class="faq-a">不会。首次启动即可选择离线模式，绘图、标注与打印全部在本地完成；账号同步仅涉及快捷键方案和界面偏好，不包含图纸内容。团队版才会涉及协同审图，且需管理员显式开启。</div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false">免费版可以导出 PDF 和打印吗？</button></h3>
+        <div class="faq-a">可以，且不限制导出次数。图纸空间支持视口比例设置与打印样式控制，线宽输出符合常规出图要求，批量打印多张布局时还能自动生成目录页，方便归档与交付。</div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false">旧电脑能流畅运行吗？</button></h3>
+        <div class="faq-a">安装包约 260MB，对硬件要求偏温和。建议使用独立显卡或较新的集成显卡以改善三维草图体验，二维工程制图在常规办公配置上即可流畅操作；关闭多余面板后内存占用还会进一步下降。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Feedback &amp; Submit</span>
+        <h2>反馈问题与投稿教程</h2>
+        <p>如果你在使用 cad软件官方免费版 时遇到显示异常、文件兼容问题，或者有值得分享的绘图技巧，欢迎提交。每一条有效反馈都会进入版本改进清单。</p>
+      </div>
+      <div class="cta-row" style="margin-top:0">
+        <button class="btn primary" type="button" id="openSubmit">投稿教程或案例</button>
+        <button class="btn ghost" type="button" id="openReport" style="color:var(--brand);border-color:var(--brand-2);background:#fff">反馈问题</button>
+        <button class="btn ghost" type="button" id="copyLink" style="color:var(--brand);border-color:var(--brand-2);background:#fff">复制本站链接</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>星图CAD官方免费版</h3>
+        <p style="font-size:.92rem;margin-bottom:.8rem">面向个人、教学与公益项目的二维工程制图软件，坚持本地运行、无捆绑、无使用天数限制，帮助使用者把精力放回图纸与尺寸本身。</p>
+        <p style="font-size:.88rem">当前版本 2026.12 · 更新日期 2026年12月3日</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul class="foot-links">
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#download">下载与免费说明</a></li>
+          <li><a href="#courses">教程与案例</a></li>
+          <li><a href="#verify">版本对比</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>学习资源</h3>
+        <ul class="foot-links">
+          <li><a href="#news">技术资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#courses">标注规范教程</a></li>
+          <li><a href="#contact">投稿与反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 星图CAD官方免费版 · 仅供学习与教学参考</span>
+      <span>二维工程制图 · 设计绘图 · 工程制图软件</span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" type="button" aria-label="回到页面顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">投稿</h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn line" type="button" id="modalCancel">取消</button>
+      <button class="btn solid" type="button" id="modalOk">提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('navMain');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 回到顶部 */
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    topBtn.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 教程筛选 + 搜索 */
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#courseGrid .course'));
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var hint=document.getElementById('hint');
+  var empty=document.getElementById('empty');
+  var q=document.getElementById('q');
+  var curTag='all';
+
+  function applyFilter(){
+    var kw=(q.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(c){
+      var tags=c.getAttribute('data-tags')||'';
+      var text=(c.getAttribute('data-title')+' '+c.textContent).toLowerCase();
+      var tagOk=(curTag==='all')||tags.indexOf(curTag)>-1;
+      var kwOk=!kw||text.indexOf(kw)>-1;
+      var show=tagOk&&kwOk;
+      c.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    hint.textContent='共显示 '+visible+' 个案例'+(kw?'（关键词：'+q.value.trim()+'）':'');
+    empty.style.display=visible?'none':'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      curTag=chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click',applyFilter);
+  q.addEventListener('input',applyFilter);
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyFilter();}
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var on=btn.getAttribute('data-on')==='true';
+      var base=parseInt(btn.getAttribute('data-count'),10);
+      btn.setAttribute('data-on',on?'false':'true');
+      span.textContent=on?base:base+1;
+      showToast(on?'已取消点赞':'感谢点赞，已记录');
+    });
+  });
+
+  document.querySelectorAll('.act.fav').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',on?'false':'true');
+      btn.setAttribute('data-on',on?'false':'true');
+      btn.textContent=on?'☆ 收藏':'★ 已收藏';
+      showToast(on?'已取消收藏':'已加入收藏夹');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var expanded=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',expanded?'false':'true');
+      var answer=btn.parentElement.nextElementSibling;
+      answer.classList.toggle('open',!expanded);
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');},function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('链接已复制到剪贴板');
+      }catch(e){showToast('复制失败，请手动复制地址栏链接');}
+    }
+  });
+
+  /* 弹窗 */
+  var modal=document.getElementById('modal');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalBody=document.getElementById('modalBody');
+  var modalOk=document.getElementById('modalOk');
+  var modalCancel=document.getElementById('modalCancel');
+  var lastFocus=null;
+
+  function openModal(title,html,okText,onOk){
+    lastFocus=document.activeElement;
+    modalTitle.textContent=title;
+    modalBody.innerHTML=html;
+    modalOk.textContent=okText;
+    modalOk.onclick=onOk;
+    modal.classList.add('open');
+    var first=modalBody.querySelector('input,textarea,select');
+    if(first) first.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  modalCancel.addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){
+    if(e.target===modal) closeModal();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  document.getElementById('openSubmit').addEventListener('click',function(){
+    openModal('投稿教程或案例',
+      '<p style="color:#3c5059;font-size:.92rem">填写你希望分享的主题与联系方式，编辑会在收到后与你确认细节。</p>'+
+      '<label for="sTitle">教程标题</label><input id="sTitle" type="text" placeholder="例如：二维工程制图中的尺寸链排布技巧">'+
+      '<label for="sType">内容类型</label><select id="sType"><option>入门教程</option><option>标注规范</option><option>机械案例</option><option>建筑案例</option><option>教学经验</option></select>'+
+      '<label for="sMail">联系方式</label><input id="sMail" type="email" placeholder="name@example.com">'+
+      '<label for="sDesc">内容简介</label><textarea id="sDesc" placeholder="简单说明你的教程包含哪些步骤与亮点"></textarea>',
+      '提交投稿',
+      function(){
+        var t=document.getElementById('sTitle').value.trim();
+        var m=document.getElementById('sMail').value.trim();
+        if(!t){showToast('请填写教程标题');return;}
+        if(!m || m.indexOf('@')<1){showToast('请填写有效的联系方式');return;}
+        closeModal();
+        showToast('投稿已提交，感谢你的分享');
+      });
+  });
+
+  document.getElementById('openReport').addEventListener('click',function(){
+    openModal('反馈问题',
+      '<p style="color:#3c5059;font-size:.92rem">遇到显示异常、文件兼容或安装问题时，请尽量描述操作步骤与文件特征。</p>'+
+      '<label for="rType">问题类型</label><select id="rType"><option>软件显示异常</option><option>DWG/DXF 兼容问题</option><option>安装与启动问题</option><option>打印与输出问题</option><option>其他建议</option></select>'+
+      '<label for="rVer">软件版本</label><input id="rVer" type="text" value="2026.12" placeholder="例如：2026.12">'+
+      '<label for="rDesc">问题描述</label><textarea id="rDesc" placeholder="请描述具体操作步骤、出现的时间点与预期结果"></textarea>',
+      '提交反馈',
+      function(){
+        var d=document.getElementById('rDesc').value.trim();
+        if(d.length<6){showToast('请更详细地描述问题');return;}
+        closeModal();
+        showToast('反馈已提交，我们会尽快核查');
+      });
+  });
+})();
+</script>
+</body>
+</html>
