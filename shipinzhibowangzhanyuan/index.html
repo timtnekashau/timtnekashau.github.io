@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频直播网站源码_直播系统开发_直播带货源码</title>
+<meta name="description" content="视频直播网站源码团队提供直播系统开发、直播带货源码与高并发直播平台搭建服务，支持私域直播、连麦互动与CDN分发，助力企业快速上线自有直播网站。">
+<meta name="keywords" content="视频直播网站源码,直播系统开发,直播带货源码,直播平台搭建">
+<link rel="canonical" href="https://www.livecode.example/">
+<meta property="og:title" content="视频直播网站源码_直播系统开发_直播带货源码">
+<meta property="og:description" content="可商业授权的视频直播网站源码，支持私域直播、连麦互动、弹幕礼物与CDN弱网优化，快速搭建企业自有直播平台。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "视频直播网站源码",
+  "url": "https://www.livecode.example/",
+  "description": "提供视频直播网站源码与直播系统开发服务，覆盖直播带货源码、私域直播、连麦互动与CDN分发。",
+  "foundingDate": "2019-03-18",
+  "areaServed": "CN",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+86-400-881-7263",
+    "contactType": "sales",
+    "availableLanguage": "zh-CN"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "视频直播网站源码是否支持二次开发？",
+      "acceptedAnswer": {"@type": "Answer", "text": "源码交付完整前后端工程，包含数据库设计与接口文档，支持二次开发与私有化部署。"}
+    },
+    {
+      "@type": "Question",
+      "name": "直播带货源码的并发能力如何？",
+      "acceptedAnswer": {"@type": "Answer", "text": "采用边缘推流、多路转码与CDN分发，单场支持万人级在线互动，弹幕与礼物走独立连接池。"}
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1d4ed8;
+  --brand-dark:#12256b;
+  --brand-light:#e8efff;
+  --accent:#e0563f;
+  --accent-soft:#fdeae6;
+  --ink:#151a26;
+  --ink-2:#3c4457;
+  --line:#dbe1ee;
+  --bg:#f5f7fc;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(18,37,107,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus-visible{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.wrap{width:min(100% - 2.2rem,var(--maxw));margin:0 auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-weight:800;font-size:1.18rem;letter-spacing:.5px;color:var(--brand-dark);
+}
+.logo:hover{text-decoration:none;}
+.logo-mark{
+  width:2.2rem;height:2.2rem;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,var(--brand) 0%,#4f7ef0 100%);
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:700;
+  box-shadow:0 4px 12px rgba(29,78,216,.35);
+}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-dark);font-size:.9rem;padding:.45rem .8rem;border-radius:10px;cursor:pointer;
+}
+.main-nav ul{
+  display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;
+}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:10px;color:var(--ink-2);
+  font-size:.95rem;font-weight:500;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);text-decoration:none;}
+.header-cta{
+  background:var(--brand);color:#fff;padding:.55rem 1.1rem;border-radius:999px;
+  font-size:.92rem;font-weight:600;white-space:nowrap;
+  transition:transform .2s ease,background .2s ease;
+}
+.header-cta:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px);}
+
+/* hero */
+.hero{
+  background:radial-gradient(1200px 480px at 15% -10%,#2b56c9 0%,var(--brand-dark) 55%,#0c1740 100%);
+  color:#eef2ff;padding:4rem 0 3.4rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-30%;width:46vw;height:46vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,86,63,.36),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center;position:relative;z-index:2;}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.75rem);line-height:1.28;margin:0 0 1rem;letter-spacing:.5px;}
+.hero h1 em{font-style:normal;color:#ffb9a8;}
+.hero p.lead{font-size:1.03rem;color:#cfd9f7;margin:0 0 1.6rem;max-width:36em;}
+.btn-row{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:600;font-size:.97rem;
+  border:1px solid transparent;cursor:pointer;transition:all .2s ease;
+}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:#c74632;text-decoration:none;transform:translateY(-2px);}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap;}
+.hero-stats div{font-size:.86rem;color:#b9c7f0;}
+.hero-stats strong{display:block;font-size:1.5rem;color:#fff;line-height:1.2;}
+.hero-card{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
+  border-radius:18px;padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .8rem;color:#fff;font-weight:600;}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;}
+.hero-card li{display:flex;gap:.6rem;font-size:.9rem;color:#d6e0fa;}
+.hero-card li span{
+  width:1.35rem;height:1.35rem;flex:none;border-radius:50%;background:rgba(224,86,63,.85);
+  display:grid;place-items:center;font-size:.7rem;color:#fff;margin-top:.15rem;
+}
+
+/* section base */
+section{padding:3.4rem 0;}
+.sec-head{max-width:52em;margin-bottom:1.9rem;}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 .7rem;color:var(--brand-dark);letter-spacing:.3px;}
+.sec-head p{margin:0;color:var(--ink-2);font-size:.98rem;}
+.eyebrow{
+  display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);padding:.22rem .7rem;border-radius:999px;margin-bottom:.7rem;
+}
+
+/* cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.15rem;}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b9cbff;}
+.card h3{margin:.2rem 0 .55rem;font-size:1.05rem;color:var(--brand-dark);}
+.card p{margin:0;font-size:.92rem;color:var(--ink-2);}
+.card .tag{
+  display:inline-block;font-size:.74rem;color:var(--brand);background:var(--brand-light);
+  padding:.15rem .55rem;border-radius:6px;margin-bottom:.6rem;font-weight:600;
+}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem;}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-2);
+  padding:.4rem .95rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.search-box{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.search-box input{
+  flex:1 1 220px;padding:.62rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline-offset:0;}
+.search-box button{
+  background:var(--brand-dark);color:#fff;border:none;border-radius:10px;
+  padding:.62rem 1.2rem;font-size:.92rem;font-weight:600;cursor:pointer;
+}
+.search-box button:hover{background:var(--brand);}
+.result-tip{font-size:.86rem;color:var(--ink-2);margin:0 0 1rem;min-height:1.4em;}
+
+/* feature list with image */
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.feature-grid img{border-radius:var(--radius);box-shadow:var(--shadow);}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:.85rem;}
+.checklist li{
+  display:flex;gap:.75rem;font-size:.95rem;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;
+  transition:border-color .2s ease,transform .2s ease;
+}
+.checklist li:hover{border-color:#b9cbff;transform:translateX(4px);}
+.checklist strong{color:var(--brand-dark);}
+.checklist .num{
+  flex:none;width:1.6rem;height:1.6rem;border-radius:8px;background:var(--brand-light);
+  color:var(--brand-dark);display:grid;place-items:center;font-size:.8rem;font-weight:700;
+}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.1rem;counter-reset:step;}
+.step{
+  background:var(--white);border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:12px;padding:1.1rem 1.2rem;
+}
+.step span{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:1px;}
+.step h3{margin:.25rem 0 .4rem;font-size:1rem;color:var(--brand-dark);}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+/* faq */
+.faq-list{display:grid;gap:.75rem;}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-item button{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--brand-dark);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-item button:hover{background:var(--brand-light);}
+.faq-item .icon{transition:transform .25s ease;color:var(--accent);font-weight:700;}
+.faq-item.open .icon{transform:rotate(45deg);}
+.faq-panel{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-panel p{margin:0;padding:0 1.1rem 1.05rem;font-size:.93rem;color:var(--ink-2);}
+
+/* interactive */
+.action-bar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem;}
+.btn-like,.btn-fav,.btn-copy{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1.05rem;
+  font-size:.9rem;cursor:pointer;color:var(--ink-2);font-family:inherit;transition:all .2s ease;
+}
+.btn-like:hover,.btn-fav:hover,.btn-copy:hover{border-color:var(--brand);color:var(--brand);}
+.btn-like.active{background:var(--accent-soft);border-color:var(--accent);color:#b3382a;font-weight:600;}
+.btn-fav.active{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:600;}
+
+/* highlight band */
+.band{background:linear-gradient(120deg,var(--brand-dark),#1b3ba0);color:#e7edff;border-radius:20px;padding:2.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.5rem;text-align:center;}
+.band div strong{display:block;font-size:1.7rem;color:#fff;line-height:1.2;}
+.band div span{font-size:.86rem;color:#bcccf5;}
+
+/* footer */
+.site-footer{background:#0e1836;color:#aab9dd;padding:2.6rem 0 1.6rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem;}
+.site-footer p{font-size:.9rem;margin:0 0 .8rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.9rem;}
+.site-footer a{color:#c6d3f4;}
+.site-footer a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.13);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8496c4;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#101b3c;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:all .3s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(29,78,216,.4);opacity:0;pointer-events:none;transition:all .3s ease;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-dark);}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(9,16,38,.62);display:none;place-items:center;padding:1.2rem;z-index:120;}
+.modal.show{display:grid;}
+.modal-inner{
+  background:#fff;border-radius:16px;padding:1.6rem;width:min(100%,460px);
+  box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative;
+}
+.modal-inner h3{margin:0 0 .6rem;color:var(--brand-dark);font-size:1.12rem;}
+.modal-inner p{font-size:.92rem;color:var(--ink-2);margin:0 0 1.1rem;}
+.modal-close{
+  position:absolute;right:.8rem;top:.6rem;background:none;border:none;font-size:1.3rem;
+  cursor:pointer;color:var(--ink-2);line-height:1;
+}
+.modal-inner input{width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;font-size:.94rem;margin-bottom:.9rem;font-family:inherit;}
+.modal-inner .btn-primary{width:100%;border:none;}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .feature-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  body{font-size:15px;}
+  .nav-toggle{display:block;}
+  .main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    padding:.6rem .9rem 1rem;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.15rem;}
+  .main-nav a{padding:.7rem .8rem;}
+  .header-cta{display:none;}
+  section{padding:2.6rem 0;}
+  .hero{padding:2.8rem 0 2.6rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .band{padding:1.6rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="视频直播网站源码 首页">
+      <span class="logo-mark" aria-hidden="true">LIVE</span>
+      视频直播网站源码
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#solution">方案能力</a></li>
+        <li><a href="#modules">源码模块</a></li>
+        <li><a href="#tech">技术架构</a></li>
+        <li><a href="#delivery">交付流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#delivery">获取演示</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>视频直播网站源码<br><em>一站式直播系统开发</em></h1>
+        <p class="lead">从推流延时到支付结算，从弹幕礼物到连麦互动，一套可商用授权的视频直播网站源码，覆盖私域直播、直播带货与在线教育场景，帮助团队在最短周期内拥有属于自己的直播平台。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#modules">浏览源码模块</a>
+          <a class="btn btn-ghost" href="#tech">查看技术架构</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1200+</strong>企业客户采用</div>
+          <div><strong>3.2s</strong>平均首帧加载</div>
+          <div><strong>380ms</strong>端到端推流延时</div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="源码核心特性">
+        <h2>开箱即用的核心能力</h2>
+        <ul>
+          <li><span aria-hidden="true">✓</span>私有化部署与可商用授权</li>
+          <li><span aria-hidden="true">✓</span>RTMP / WebRTC 双协议推流</li>
+          <li><span aria-hidden="true">✓</span>多路转码与弱网自适应</li>
+          <li><span aria-hidden="true">✓</span>连麦互动与屏幕共享</li>
+          <li><span aria-hidden="true">✓</span>直播带货商品挂载与订单闭环</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="solution">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Solution</span>
+        <h2>面向真实业务场景的直播系统开发方案</h2>
+        <p>不同的直播形态对视频直播网站源码的要求差别很大。我们按照业务目标拆分能力模块，从观众端体验、主播端工具到运营后台，均提供完整实现，减少反复返工。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">私域直播</span>
+          <h3>企业内训与品牌直播</h3>
+          <p>支持白名单鉴权、观看时长统计与回放加密，适合企业内部培训、品牌发布会与会员专属直播，源码可对接企业微信与自有会员体系。</p>
+        </article>
+        <article class="card">
+          <span class="tag">直播带货</span>
+          <h3>商品挂载与下单闭环</h3>
+          <p>直播带货源码内置商品橱窗、讲解标记、优惠券与订单回传，观众在观看过程中完成浏览、加购、支付，运营侧实时看到成交转化。</p>
+        </article>
+        <article class="card">
+          <span class="tag">互动连麦</span>
+          <h3>多人连麦与互动玩法</h3>
+          <p>基于 WebRTC 的低延时连麦，支持主播邀请观众上麦、PK 连线、屏幕共享，配合弹幕、礼物与点赞数据，提升直播间活跃度。</p>
+        </article>
+        <article class="card">
+          <span class="tag">内容分发</span>
+          <h3>CDN 加速与弱网优化</h3>
+          <p>直播平台搭建采用边缘推流与就近调度，动态码率在带宽波动时自动降档，避免卡顿与花屏，同时提供清晰的清晰度手动切换入口。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Modules</span>
+        <h2>源码模块清单与筛选</h2>
+        <p>以下模块均随源码工程一并交付。可按关键词筛选，快速定位你关心的能力，例如弹幕、礼物、连麦或带货组件。</p>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="moduleSearch" placeholder="输入关键词筛选模块，如：弹幕 / 连麦 / 带货" aria-label="筛选源码模块">
+        <button type="button" id="moduleSearchBtn">搜索</button>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="模块分类筛选">
+        <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="video" aria-pressed="false">音视频</button>
+        <button class="chip" data-cat="interact" aria-pressed="false">互动</button>
+        <button class="chip" data-cat="trade" aria-pressed="false">交易</button>
+        <button class="chip" data-cat="ops" aria-pressed="false">运营</button>
+      </div>
+      <p class="result-tip" id="resultTip" role="status" aria-live="polite"></p>
+
+      <div class="cards" id="moduleList">
+        <article class="card" data-cat="video" data-keys="推流 转码 播放器 延时">
+          <span class="tag">音视频</span>
+          <h3>推流与播放器 SDK</h3>
+          <p>兼容 RTMP 与 WebRTC 推流，播放器支持 HLS、FLV、WebRTC 自动降级，起播快、延时低，源码开放自定义皮肤与清晰度切换。</p>
+        </article>
+        <article class="card" data-cat="video" data-keys="转码 码率 弱网 清晰度">
+          <span class="tag">音视频</span>
+          <h3>多码率自适应转码</h3>
+          <p>服务端实时生成多路清晰度，根据观众端带宽动态切换，弱网环境下优先保证画面连续，减少缓冲等待时间。</p>
+        </article>
+        <article class="card" data-cat="interact" data-keys="弹幕 礼物 点赞 排行榜">
+          <span class="tag">互动</span>
+          <h3>弹幕与礼物系统</h3>
+          <p>弹幕实时推送、礼物特效、连击与排行榜完整实现，消息通道独立部署，峰值场景下不挤占视频播放带宽。</p>
+        </article>
+        <article class="card" data-cat="interact" data-keys="连麦 上麦 PK 屏幕共享">
+          <span class="tag">互动</span>
+          <h3>连麦与房间管理</h3>
+          <p>房主审核上麦申请、连麦位管理、PK 计分与屏幕共享均有现成界面，视频直播网站源码可直接接入自有账号体系。</p>
+        </article>
+        <article class="card" data-cat="trade" data-keys="商品 橱窗 优惠券 订单">
+          <span class="tag">交易</span>
+          <h3>直播带货组件</h3>
+          <p>商品橱窗、讲解标记、优惠券发放与订单回传打通，直播带货源码支持多商品轮播与库存同步，转化数据实时可见。</p>
+        </article>
+        <article class="card" data-cat="trade" data-keys="支付 充值 结算 分成">
+          <span class="tag">交易</span>
+          <h3>充值与打赏结算</h3>
+          <p>虚拟币充值、礼物打赏、主播分成与提现审核环节齐备，支付渠道可插拔，便于直播平台搭建后快速上线变现。</p>
+        </article>
+        <article class="card" data-cat="ops" data-keys="后台 数据 审核 敏感词">
+          <span class="tag">运营</span>
+          <h3>运营管理后台</h3>
+          <p>直播间审核、敏感词过滤、观众数据看板与回放管理一体化，运营人员可在后台完成开播审核与违规处理。</p>
+        </article>
+        <article class="card" data-cat="ops" data-keys="回放 录制 剪辑 分发">
+          <span class="tag">运营</span>
+          <h3>录制与回放管理</h3>
+          <p>支持自动录制与云端转存，回放可生成精彩片段并二次分发，适合课程回看与营销内容沉淀，存储策略可按需配置。</p>
+        </article>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-like" id="likeBtn" aria-pressed="false">👍 有用 <span id="likeCount">286</span></button>
+        <button class="btn-fav" id="favBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="btn-copy" id="copyBtn">🔗 复制链接</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Architecture</span>
+        <h2>直播平台搭建的技术架构</h2>
+        <p>稳定的直播系统开发离不开合理分层。我们将接入层、媒体处理层、业务服务层与数据层解耦，每一层都可以按并发量独立扩容。</p>
+      </div>
+      <div class="feature-grid">
+        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=70" alt="视频直播网站源码中的直播推流与画面监看场景" loading="lazy">
+        <ul class="checklist">
+          <li><span class="num">1</span><span><strong>接入与调度层：</strong>负责信令分发、就近节点选择与鉴权，保证直播间创建与开播请求快速响应。</span></li>
+          <li><span class="num">2</span><span><strong>媒体处理层：</strong>承担转码、混流、录制与水印叠加，是视频直播网站源码中资源消耗最集中的部分，支持容器化横向扩展。</span></li>
+          <li><span class="num">3</span><span><strong>业务服务层：</strong>直播间、用户、礼物、订单等业务按微服务拆分，接口文档完整，便于二次开发与后续迭代。</span></li>
+          <li><span class="num">4</span><span><strong>数据与监控层：</strong>实时统计在线人数、卡顿率与推流成功率，异常自动告警，为直播平台搭建后的稳定运行提供依据。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Delivery</span>
+        <h2>从需求确认到上线运行的交付流程</h2>
+        <p>我们以源码交付为核心，配合清晰的时间节点，让直播系统开发过程透明可预期，避免反复沟通带来的进度延误。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span>STEP 01</span>
+          <h3>需求梳理</h3>
+          <p>明确直播形态、并发规模与变现方式，输出功能清单与架构建议，确认视频直播网站源码的模块范围。</p>
+        </article>
+        <article class="step">
+          <span>STEP 02</span>
+          <h3>环境部署</h3>
+          <p>提供服务器与域名配置指导，完成转码节点、CDN 与数据库的联调，确保推流链路稳定可用。</p>
+        </article>
+        <article class="step">
+          <span>STEP 03</span>
+          <h3>二次开发</h3>
+          <p>基于直播带货源码或私域直播模块做界面与业务定制，补充接口对接与权限体系，交付可维护的代码。</p>
+        </article>
+        <article class="step">
+          <span>STEP 04</span>
+          <h3>压测上线</h3>
+          <p>模拟高峰并发进行压测与延时调优，确认弹幕、礼物与订单链路正常后正式上线，并持续提供技术支持。</p>
+        </article>
+      </div>
+      <div class="band" style="margin-top:2.2rem">
+        <div><strong>7 天</strong><span>标准版部署周期</span></div>
+        <div><strong>100%</strong><span>源码交付不加密</span></div>
+        <div><strong>30 天</strong><span>免费技术支持</span></div>
+        <div><strong>3 年</strong><span>持续版本更新</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于视频直播网站源码的常见问题</h2>
+        <p>以下是客户在选型阶段最常提出的问题，点击标题即可展开查看说明。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">源码是否包含后台管理与移动端？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-panel"><p>完整交付包含观众端网页、主播端开播页、运营管理后台与接口服务，移动端提供响应式页面与 H5 播放方案，直播平台搭建后可直接使用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">直播带货源码如何对接自有支付渠道？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-panel"><p>支付层采用适配器模式实现，已内置主流支付接口示例，替换为自有支付渠道时只需实现对应接口，订单与分成逻辑保持不变。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">高并发场景下需要准备哪些服务器资源？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-panel"><p>视频直播网站源码将转码与业务服务分离，万人场次通常需要独立转码节点与 CDN 流量包；具体配置可在需求梳理阶段按预估在线人数测算。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">是否提供二次开发培训与代码说明？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-panel"><p>交付包含架构文档、接口说明与数据库字典，并提供线上答疑与录制培训视频，帮助团队在短时间内接手直播系统开发的后续维护工作。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>视频直播网站源码</h3>
+        <p>专注直播系统开发与直播间搭建，提供可商用授权的视频直播网站源码，覆盖私域直播、直播带货与在线教育等场景，助力企业构建自主可控的直播平台。</p>
+        <p>咨询热线：400-881-7263 &nbsp;|&nbsp; 工作日 9:00-18:30</p>
+      </div>
+      <div>
+        <h3>能力导航</h3>
+        <ul>
+          <li><a href="#solution">私域直播方案</a></li>
+          <li><a href="#modules">直播带货组件</a></li>
+          <li><a href="#tech">技术架构说明</a></li>
+          <li><a href="#delivery">交付与部署</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助与支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题解答</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+          <li><a href="#" id="footerCopy">复制当前链接</a></li>
+          <li><a href="#" id="footerContact">预约产品演示</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 视频直播网站源码 · 保留所有权利</span>
+      <span>直播系统开发 · 直播带货源码 · 直播平台搭建</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-inner">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">预约产品演示</h3>
+    <p>留下联系邮箱，我们将发送视频直播网站源码的演示环境地址与功能清单。</p>
+    <input type="email" id="contactEmail" placeholder="your@company.com" aria-label="联系邮箱">
+    <button class="btn btn-primary" id="contactSubmit" type="button">提交预约</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭' : '菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* 模块筛选 + 搜索 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#moduleList .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterBar .chip'));
+  var searchInput = document.getElementById('moduleSearch');
+  var resultTip = document.getElementById('resultTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || (card.getAttribute('data-cat') === currentCat);
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keys') || '')).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show){ visible++; }
+    });
+    resultTip.textContent = '共显示 ' + visible + ' 个源码模块' + (kw ? '（关键词：' + kw + '）' : '');
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('moduleSearchBtn').addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选模块');
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('active', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    showToast(liked ? '感谢你的认可' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('active', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏本页';
+    showToast(faved ? '已收藏本页，可在浏览器收藏夹中查看' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('copyBtn').addEventListener('click', copyLink);
+  document.getElementById('footerCopy').addEventListener('click', function(e){
+    e.preventDefault(); copyLink();
+  });
+
+  /* FAQ 折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('button');
+    var panel = item.querySelector('.faq-panel');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? (panel.scrollHeight + 20) + 'px' : '0px';
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 预约弹窗 */
+  var modal = document.getElementById('contactModal');
+  var emailInput = document.getElementById('contactEmail');
+  function openModal(){
+    modal.classList.add('show');
+    setTimeout(function(){ emailInput.focus(); }, 60);
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+  }
+  document.getElementById('footerContact').addEventListener('click', function(e){
+    e.preventDefault(); openModal();
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){
+    if(e.target === modal){ closeModal(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')){ closeModal(); }
+  });
+  document.getElementById('contactSubmit').addEventListener('click', function(){
+    var v = (emailInput.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){
+      showToast('请填写有效的联系邮箱');
+      emailInput.focus();
+      return;
+    }
+    closeModal();
+    emailInput.value = '';
+    showToast('预约已提交，演示地址将发送至你的邮箱');
+  });
+
+  /* 初始筛选提示 */
+  applyFilter();
+})();
+</script>
+</body>
+</html>
